@@ -1,0 +1,520 @@
+/* تنظیمات کلی - تم آبی-بنفش */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+    min-height: 100vh;
+    color: #e0e0e0;
+}
+
+.app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* هدر اصلی */
+h1 {
+    text-align: center;
+    color: #a0c4ff;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+    text-shadow: 0 0 10px rgba(160, 196, 255, 0.3);
+    letter-spacing: 2px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #a0c4ff, #7b2cbf, transparent);
+}
+
+/* پنل دیباگ */
+.debug-panel {
+    margin: 20px auto;
+    max-width: 700px;
+    background: rgba(10, 10, 20, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(160, 196, 255, 0.2);
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.debug-panel summary {
+    cursor: pointer;
+    color: #a0c4ff;
+    font-weight: bold;
+    padding: 10px;
+    user-select: none;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.debug-panel summary:hover {
+    color: #c0e0ff;
+}
+
+.debug-info {
+    background: #0a0a12;
+    color: #00ffcc;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 11px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-top: 10px;
+    font-family: 'Courier New', monospace;
+    border: 1px solid #2a2a3e;
+}
+
+/* فرم جستجو */
+.search-form {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    flex: 1;
+    max-width: 450px;
+    padding: 14px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(160, 196, 255, 0.25);
+    border-radius: 50px;
+    font-size: 16px;
+    color: #fff;
+    transition: all 0.3s;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #7b2cbf;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 15px rgba(123, 44, 191, 0.3);
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.search-btn,
+.clear-btn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.search-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.clear-btn {
+    background: rgba(255, 255, 255, 0.08);
+    color: #a0c4ff;
+    border: 1px solid rgba(160, 196, 255, 0.25);
+}
+
+.clear-btn:hover {
+    background: rgba(160, 196, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* اطلاعات نتایج */
+.results-info {
+    text-align: center;
+    color: #a0c4ff;
+    margin: 20px 0 30px;
+    font-size: 14px;
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 50px;
+    display: inline-block;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+    backdrop-filter: blur(5px);
+}
+
+/* لیست فیلم‌ها */
+.movie-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* کارت فیلم */
+.movie-card {
+    display: flex;
+    background: linear-gradient(135deg, rgba(25, 25, 45, 0.95), rgba(15, 15, 30, 0.95));
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 1px solid rgba(160, 196, 255, 0.15);
+    position: relative;
+}
+
+.movie-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), transparent);
+    pointer-events: none;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(102, 126, 234, 0.4);
+}
+
+.movie-poster {
+    width: 130px;
+    height: 190px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.movie-card:hover .movie-poster {
+    transform: scale(1.05);
+}
+
+.movie-poster.placeholder {
+    width: 130px;
+    height: 190px;
+    background: linear-gradient(135deg, #1e1e2e, #151525);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: rgba(160, 196, 255, 0.2);
+}
+
+.movie-info {
+    flex: 1;
+    padding: 15px;
+    position: relative;
+}
+
+.movie-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #a0c4ff;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.movie-year {
+    color: #9ca3af;
+    font-size: 13px;
+    margin: 0 0 10px 0;
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+/* ژانرها */
+.genres {
+    display: flex;
+    gap: 6px;
+    margin: 10px 0 12px 0;
+    flex-wrap: wrap;
+}
+
+.genre-tag {
+    background: rgba(102, 126, 234, 0.15);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    color: #a0c4ff;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+/* بخش ریتینگ */
+.rating-section {
+    margin: 8px 0;
+    font-size: 13px;
+}
+
+.rating-label {
+    font-weight: bold;
+    margin-left: 8px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.imdb-rating {
+    color: #ff6b6b;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.stars {
+    display: inline-flex;
+    gap: 3px;
+    margin: 0 5px;
+}
+
+.star {
+    font-size: 16px;
+    color: #4a4a5a;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.star.active {
+    color: #ffd93d;
+    text-shadow: 0 0 5px rgba(255, 217, 61, 0.5);
+}
+
+.star:hover {
+    color: #ffe066;
+    transform: scale(1.1);
+}
+
+.user-rating-value {
+    margin-left: 8px;
+    font-weight: bold;
+    color: #ffd93d;
+    font-size: 12px;
+}
+
+.average {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.average-rating {
+    color: #00d4aa;
+    font-weight: bold;
+    font-size: 14px;
+    text-shadow: 0 0 5px rgba(0, 212, 170, 0.3);
+}
+
+/* صفحه‌بندی */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.pagination button {
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(102, 126, 234, 0.35);
+    color: #a0c4ff;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: rgba(102, 126, 234, 0.25);
+    transform: translateY(-2px);
+    border-color: #7b2cbf;
+}
+
+.pagination button.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-color: transparent;
+}
+
+.pagination button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* وضعیت‌های مختلف */
+.loading {
+    text-align: center;
+    font-size: 24px;
+    padding: 60px;
+    color: #a0c4ff;
+}
+
+.loading::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+
+    0%,
+    20% {
+        content: '.';
+    }
+
+    40% {
+        content: '..';
+    }
+
+    60%,
+    100% {
+        content: '...';
+    }
+}
+
+.error-message {
+    text-align: center;
+    color: #ff8a8a;
+    background: rgba(255, 138, 138, 0.08);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px auto;
+    max-width: 500px;
+    border: 1px solid rgba(255, 138, 138, 0.25);
+    direction: rtl;
+}
+
+.no-results {
+    text-align: center;
+    padding: 60px;
+    font-size: 20px;
+    color: #9ca3af;
+    direction: rtl;
+}
+
+/* اسکرول بار سفارشی */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a2e;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #7b8cff, #8b5cb2);
+}
+
+/* ریسپانسیو برای موبایل */
+@media (max-width: 768px) {
+    .app {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .movie-card {
+        flex-direction: column;
+    }
+
+    .movie-poster,
+    .movie-poster.placeholder {
+        width: 100%;
+        height: 250px;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-input {
+        max-width: 100%;
+    }
+
+    .movie-list {
+        grid-template-columns: 1fr;
+    }
+
+    .pagination button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+/* انیمیشن برای کارت‌ها */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.movie-card {
+    animation: slideIn 0.4s ease-out;
+}
+
+/* نکات اضافی */
+button {
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+.no-more-pages {
+    text-align: center;
+    color: #9ca3af;
+    padding: 20px;
+    font-size: 14px;
+    opacity: 0.7;
+  }
